@@ -1,8 +1,9 @@
-// Paystack sends the user back here with ?reference=... . We ask the server to verify it with Paystack.
+// Bachs sends the user back here with ?reference=... . We ask the server to verify it with Bachs.
 (async () => {
-  const ref = new URLSearchParams(location.search).get('reference') || new URLSearchParams(location.search).get('trxref');
+  const ref = new URLSearchParams(location.search).get('reference');
   const t = document.getElementById('t'), m = document.getElementById('m');
   if (!ref) { t.textContent = 'No payment found'; m.textContent = ''; return; }
+  if (new URLSearchParams(location.search).get('cancelled')) { t.textContent = 'Payment cancelled'; m.textContent = 'If money left your bank, your wallet updates once Bachs confirms.'; return; }
   for (let i = 0; i < 6; i++) {
     try {
       const r = await api('/api/wallet/verify', 'POST', { reference: ref });
@@ -15,5 +16,5 @@
     }
     await new Promise((r) => setTimeout(r, 2000));
   }
-  t.textContent = 'Still confirming…'; m.textContent = 'This can take a minute. Your wallet will update automatically once Paystack confirms.';
+  t.textContent = 'Still confirming…'; m.textContent = 'This can take a minute. Your wallet will update automatically once Bachs confirms.';
 })();
