@@ -15,7 +15,7 @@ from starlette.responses import JSONResponse, Response
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
-from . import betting, config, content, db, feed, game, ledger, paystack, security, seed, settings, settlement, wallet
+from . import bachs, clubs, mailer, betting, config, content, db, feed, game, homepage, ledger, security, seed, settings, settlement, wallet
 
 log = logging.getLogger("fm")
 ROUTES = []
