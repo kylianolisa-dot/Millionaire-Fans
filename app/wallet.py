@@ -1,8 +1,8 @@
-"""Deposits and withdrawals on top of Paystack. Every state change is idempotent."""
+"""Deposits and withdrawals on top of Bachs. Every state change is idempotent."""
 import secrets
 import time
 
-from . import db, ledger, paystack, settings
+from . import mailer, db, ledger, bachs, settings
 
 
 class WalletError(Exception):
@@ -25,16 +25,25 @@ def start_deposit(user, amount_kobo, callback_url):
     db.run("INSERT INTO payments(user_id,kind,reference,amount_kobo,status,created_at,updated_at) "
            "VALUES(?,?,?,?,?,?,?)", (user["id"], "deposit", ref, amount_kobo, "pending", _now(), _now()))
     try:
-        data = paystack.initialize(user["email"], amount_kobo, ref, callback_url)
-    except paystack.PaystackError as e:
+        data = bachs.create_checkout(user["email"], user["name"], amount_kobo, ref, callback_url)
+        url, checkout_id = data["checkout_url"], data["checkout_id"]
+    except (bachs.BachsError, KeyError) as e:
         db.run("UPDATE payments SET status='failed', detail=?, updated_at=? WHERE reference=?",
                (str(e)[:200], _now(), ref))
         raise WalletError(f"Payment provider error: {e}", 502)
-    return {"reference": ref, "authorization_url": data["authorization_url"]}
+    db.run("UPDATE payments SET provider_ref=?, updated_at=? WHERE reference=?", (checkout_id, _now(), ref))
+    return {"reference": ref, "authorization_url": url}
 
 
 def credit_deposit(reference, paid_kobo, currency="NGN"):
     """Credit the wallet ONCE for a confirmed payment. Safe to call from verify, webhook and mock."""
+    res = _credit_deposit(reference, paid_kobo, currency)
+    if res == "credited":
+        mailer.payment(reference)
+    return res
+
+
+def _credit_deposit(reference, paid_kobo, currency="NGN"):
     with db.tx() as c:
         p = c.execute("SELECT * FROM payments WHERE reference=? AND kind='deposit'", (reference,)).fetchone()
         if p is None:
@@ -47,7 +56,7 @@ def credit_deposit(reference, paid_kobo, currency="NGN"):
             return "mismatch"
         c.execute("UPDATE payments SET status='success', updated_at=? WHERE id=?", (_now(), p["id"]))
         try:
-            ledger.post(c, p["user_id"], p["amount_kobo"], "deposit", f"dep-{reference}", None, "Paystack deposit")
+            ledger.post(c, p["user_id"], p["amount_kobo"], "deposit", f"dep-{reference}", None, "Bachs deposit")
         except ledger.Duplicate:
             pass
         return "credited"
@@ -59,16 +68,22 @@ def verify_deposit(user, reference):
         raise WalletError("Unknown payment", 404)
     if p["status"] == "success":
         return {"status": "success"}
-    if paystack.MOCK:
+    if bachs.MOCK or not (p["provider_ref"] or "").startswith("chk_"):
         return {"status": p["status"]}
     try:
-        d = paystack.verify(reference)
-    except paystack.PaystackError as e:
+        d = bachs.get_checkout(p["provider_ref"])
+    except bachs.BachsError as e:
         raise WalletError(f"Could not verify yet: {e}", 502)
-    if d.get("status") == "success":
-        credit_deposit(reference, d.get("amount", 0), d.get("currency", "NGN"))
-        return {"status": "success"}
-    return {"status": d.get("status", "pending")}
+    charge = d.get("charge") or {}
+    state = str(d.get("status", "")).lower()
+    # credit only on a completed session with a successful charge that states what was collected;
+    # anything less is left for the signed webhook
+    if (state == "completed" and str(charge.get("status", "")).lower() in ("succeeded", "accepted")
+            and charge.get("amount_paid") is not None):
+        res = credit_deposit(reference, bachs.to_kobo(charge["amount_paid"]),
+                             charge.get("currency") or d.get("currency"))
+        return {"status": "success" if res in ("credited", "already") else "mismatch"}
+    return {"status": "pending"}
 
 
 # ------------------------------------------------------------------ bank details
@@ -77,12 +92,13 @@ def save_bank(user, bank_code, bank_name, account_number):
     if not (account_number.isdigit() and len(account_number) == 10):
         raise WalletError("Account number must be 10 digits")
     try:
-        acct = paystack.resolve_account(account_number, bank_code)
-        rec = paystack.create_recipient(acct["account_name"], account_number, bank_code)
-    except paystack.PaystackError as e:
+        acct = bachs.resolve_account(account_number, bank_code)
+        dest = bachs.create_destination(account_number, bank_code)
+        dest_id = dest["id"]
+    except (bachs.BachsError, KeyError) as e:
         raise WalletError(f"Could not verify that account: {e}", 502)
     db.run("UPDATE users SET bank_code=?, bank_name=?, account_number=?, account_name=?, recipient_code=? "
-           "WHERE id=?", (bank_code, bank_name, account_number, acct["account_name"], rec["recipient_code"], user["id"]))
+           "WHERE id=?", (bank_code, bank_name, account_number, acct["account_name"], dest_id, user["id"]))
     return {"account_name": acct["account_name"]}
 
 
@@ -106,16 +122,17 @@ def request_withdrawal(user, amount_kobo):
                        "flagged account" if flagged else None, _now(), _now()))
     except ledger.InsufficientFunds:
         raise WalletError("Insufficient balance")
+    mailer.payment(ref)
     if not needs_approval:
         send_transfer(ref)
-    return {"reference": ref, "status": "pending_approval" if needs_approval else "processing"}
+    now = db.one("SELECT status FROM payments WHERE reference=?", (ref,))["status"]
+    return {"reference": ref, "status": "pending_approval" if now == "pending_approval" else "processing"}
 
 
-def _refund_withdrawal(ref, why, allow_success=False):
+def _refund_withdrawal(ref, why):
     with db.tx() as c:
         p = c.execute("SELECT * FROM payments WHERE reference=? AND kind='withdrawal'", (ref,)).fetchone()
-        blocked = ("failed", "declined") if allow_success else ("failed", "declined", "success")
-        if p is None or p["status"] in blocked:
+        if p is None or p["status"] in ("failed", "declined", "success"):
             return
         c.execute("UPDATE payments SET status=?, detail=?, updated_at=? WHERE id=?",
                   ("declined" if why == "declined by admin" else "failed", why[:200], _now(), p["id"]))
@@ -123,52 +140,96 @@ def _refund_withdrawal(ref, why, allow_success=False):
             ledger.post(c, p["user_id"], p["amount_kobo"], "withdrawal_refund", f"wdrf-{ref}", None, why)
         except ledger.Duplicate:
             pass
+    mailer.payment(ref)
+
+
+def _set(ref, status, provider_ref=None, detail=None):
+    db.run("UPDATE payments SET status=?, provider_ref=COALESCE(?,provider_ref), detail=?, updated_at=? "
+           "WHERE reference=? AND kind='withdrawal' AND status IN ('pending_approval','processing','needs_attention')",
+           (status, provider_ref, detail, _now(), ref))
+
+
+def _paid(ref, payout_id=None):
+    _set(ref, "success", payout_id)
+    mailer.payment(ref)
 
 
 def send_transfer(ref):
-    """Move an approved withdrawal to Paystack. Blocking: call via asyncio.to_thread from async code."""
-    with db.tx() as c:
-        n = c.execute("UPDATE payments SET status='processing', updated_at=? WHERE reference=? AND kind='withdrawal' "
-                      "AND status IN ('pending_approval','processing')", (_now(), ref)).rowcount
+    """Send an approved withdrawal to Bachs. Blocking: call via asyncio.to_thread from async code."""
+    p = db.one("SELECT p.*, u.recipient_code FROM payments p JOIN users u ON u.id=p.user_id "
+               "WHERE p.reference=? AND p.kind='withdrawal'", (ref,))
+    if p is None or p["status"] not in ("pending_approval", "processing") or (p["provider_ref"] or ""):
+        return
+    if not (p["recipient_code"] or "").startswith("pd_"):
+        _refund_withdrawal(ref, "Please add your bank account again, then retry")
+        return
+    try:
+        usable = bachs.get_destination(p["recipient_code"]).get("is_usable") is True
+    except bachs.BachsError:
+        usable = False
+    if not usable:      # nothing has been sent: keep it in the queue so the admin can approve again later
+        _set(ref, "pending_approval", detail="Bank account not yet usable at Bachs. Try approving again later.")
+        return
+    with db.tx() as c:                      # claim it, so it can only be sent once
+        n = c.execute("UPDATE payments SET status='processing', provider_ref='sending', detail=NULL, updated_at=? "
+                      "WHERE reference=? AND status IN ('pending_approval','processing') "
+                      "AND COALESCE(provider_ref,'')=''", (_now(), ref)).rowcount
     if not n:
         return
-    p = db.one("SELECT p.*, u.recipient_code FROM payments p JOIN users u ON u.id=p.user_id WHERE p.reference=?", (ref,))
+    mailer.payment(ref)                     # "approved, on its way"
     try:
-        d = paystack.transfer(p["amount_kobo"], p["recipient_code"], ref, "Fan Millionaire winnings")
-    except paystack.PaystackError as e:
-        _refund_withdrawal(ref, f"Transfer failed: {e}")
+        d = bachs.create_payout(p["amount_kobo"], p["recipient_code"], ref, "MF winnings")
+    except bachs.BachsError as e:
+        if e.uncertain:                     # the money may be moving: do NOT refund
+            _set(ref, "needs_attention", detail=f"Outcome unknown, check the Bachs dashboard: {e}"[:200])
+        else:
+            _refund_withdrawal(ref, f"Transfer failed: {e}")
         return
     st = d.get("status")
-    if st == "success":
-        db.run("UPDATE payments SET status='success', provider_ref=?, updated_at=? WHERE reference=?",
-               (d.get("transfer_code"), _now(), ref))
-    elif st == "otp":
-        # Transfers need an OTP: do NOT refund (it may still complete). Admin must look at it.
-        db.run("UPDATE payments SET status='needs_attention', provider_ref=?, detail=?, updated_at=? WHERE reference=?",
-               (d.get("transfer_code"), "Paystack asked for an OTP. Disable OTP for transfers in the dashboard.",
-                _now(), ref))
+    if st == "completed":
+        _paid(ref, d.get("id"))
+    elif st == "failed":
+        _refund_withdrawal(ref, f"Transfer failed: {d.get('failure_reason') or 'declined by Bachs'}")
     else:
-        db.run("UPDATE payments SET provider_ref=?, updated_at=? WHERE reference=?", (d.get("transfer_code"), _now(), ref))
+        db.run("UPDATE payments SET provider_ref=?, updated_at=? WHERE reference=?", (d.get("id"), _now(), ref))
 
 
 def decline_withdrawal(ref):
+    p = db.one("SELECT status, updated_at FROM payments WHERE reference=? AND kind='withdrawal'", (ref,))
+    if p and p["status"] == "needs_attention":
+        # a payout may already exist: ask Bachs before giving the money back
+        try:
+            found = bachs.find_payout(ref)
+        except bachs.BachsError as e:
+            raise WalletError(f"Cannot confirm with Bachs, so not refunding: {e}", 502)
+        if found and found.get("status") == "completed":
+            _paid(ref, found.get("id"))
+            raise WalletError("Bachs shows this payout as completed, so it was marked paid", 409)
+        if found and found.get("status") != "failed":
+            raise WalletError("Bachs is still processing this payout", 409)
+        if not found and not bachs.MOCK and _now() - p["updated_at"] < 3600:
+            raise WalletError("Bachs shows no payout yet. Wait an hour, check the dashboard, then try again", 409)
     _refund_withdrawal(ref, "declined by admin")
 
 
 # ------------------------------------------------------------------ webhook
 def handle_webhook(event):
-    """Process a (signature-verified) Paystack event. Idempotent."""
-    kind, d = event.get("event"), event.get("data") or {}
+    """Process a (signature-verified) Bachs event. Idempotent."""
+    kind, d = event.get("type"), event.get("data") or {}
     ref = d.get("reference")
+    if not ref and d.get("withdrawal_id"):
+        row = db.one("SELECT reference FROM payments WHERE provider_ref=? AND kind='withdrawal'", (d["withdrawal_id"],))
+        ref = row and row["reference"]
     if not ref:
         return "ignored"
-    if kind == "charge.success":
-        return credit_deposit(ref, d.get("amount", 0), d.get("currency", "NGN")) or "unknown"
-    if kind == "transfer.success":
-        db.run("UPDATE payments SET status='success', updated_at=? WHERE reference=? AND kind='withdrawal' "
-               "AND status IN ('processing','needs_attention')", (_now(), ref))
+    if kind == "collection.succeeded":
+        return credit_deposit(ref, bachs.to_kobo(d.get("amount")), d.get("currency")) or "unknown"
+    if kind == "payout.paid":
+        if db.one("SELECT 1 FROM payments WHERE reference=? AND kind='withdrawal' "
+                  "AND status IN ('processing','needs_attention')", (ref,)):
+            _paid(ref, d.get("withdrawal_id"))
         return "ok"
-    if kind in ("transfer.failed", "transfer.reversed"):
-        _refund_withdrawal(ref, f"Paystack: {kind}", allow_success=(kind == "transfer.reversed"))
+    if kind == "payout.failed":
+        _refund_withdrawal(ref, "Bachs: payout failed")
         return "ok"
     return "ignored"
