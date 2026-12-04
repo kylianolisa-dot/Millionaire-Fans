@@ -1,0 +1,1102 @@
+[
+ {
+  "topic": "World Cup",
+  "text": "Which country hosted the 1994 FIFA World Cup?",
+  "options": [
+   "Italy",
+   "France",
+   "Mexico",
+   "United States"
+  ],
+  "correct": 3
+ },
+ {
+  "topic": "World Cup",
+  "text": "Which country won the 1998 FIFA World Cup?",
+  "options": [
+   "France",
+   "Croatia",
+   "Italy",
+   "Brazil"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "World Cup",
+  "text": "Which country won the 2010 FIFA World Cup?",
+  "options": [
+   "Spain",
+   "Netherlands",
+   "Germany",
+   "Uruguay"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "World Cup",
+  "text": "Which country hosted the 2018 FIFA World Cup?",
+  "options": [
+   "Germany",
+   "Brazil",
+   "Russia",
+   "Qatar"
+  ],
+  "correct": 2
+ },
+ {
+  "topic": "World Cup",
+  "text": "Which was the first African country to host the men's World Cup?",
+  "options": [
+   "Egypt",
+   "Nigeria",
+   "Morocco",
+   "South Africa"
+  ],
+  "correct": 3
+ },
+ {
+  "topic": "World Cup",
+  "text": "Which African nation was the first to reach a World Cup quarter-final, in 1990?",
+  "options": [
+   "Ghana",
+   "Senegal",
+   "Cameroon",
+   "Nigeria"
+  ],
+  "correct": 2
+ },
+ {
+  "topic": "World Cup",
+  "text": "Who won the Golden Ball for best player at the 2022 World Cup?",
+  "options": [
+   "Antoine Griezmann",
+   "Kylian Mbappé",
+   "Lionel Messi",
+   "Luka Modrić"
+  ],
+  "correct": 2
+ },
+ {
+  "topic": "World Cup",
+  "text": "Who won the Golden Boot at the 2022 World Cup?",
+  "options": [
+   "Kylian Mbappé",
+   "Julián Álvarez",
+   "Lionel Messi",
+   "Olivier Giroud"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "World Cup",
+  "text": "Which country won the 2006 FIFA World Cup?",
+  "options": [
+   "France",
+   "Italy",
+   "Germany",
+   "Portugal"
+  ],
+  "correct": 1
+ },
+ {
+  "topic": "World Cup",
+  "text": "In which city was the 2006 World Cup final played?",
+  "options": [
+   "Rome",
+   "Munich",
+   "Berlin",
+   "Paris"
+  ],
+  "correct": 2
+ },
+ {
+  "topic": "World Cup",
+  "text": "Which player was sent off for a headbutt in the 2006 World Cup final?",
+  "options": [
+   "Patrick Vieira",
+   "Zinedine Zidane",
+   "Thierry Henry",
+   "Marco Materazzi"
+  ],
+  "correct": 1
+ },
+ {
+  "topic": "World Cup",
+  "text": "Which country won the 2002 FIFA World Cup?",
+  "options": [
+   "South Korea",
+   "Germany",
+   "Brazil",
+   "Turkey"
+  ],
+  "correct": 2
+ },
+ {
+  "topic": "World Cup",
+  "text": "Which two countries co-hosted the 2002 World Cup?",
+  "options": [
+   "Japan and South Korea",
+   "Japan and Thailand",
+   "China and Japan",
+   "South Korea and China"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "World Cup",
+  "text": "Which country won the World Cup on home soil in 1966?",
+  "options": [
+   "Italy",
+   "Brazil",
+   "West Germany",
+   "England"
+  ],
+  "correct": 3
+ },
+ {
+  "topic": "World Cup",
+  "text": "Which country won the World Cup on home soil in 1978?",
+  "options": [
+   "Italy",
+   "Netherlands",
+   "Brazil",
+   "Argentina"
+  ],
+  "correct": 3
+ },
+ {
+  "topic": "World Cup",
+  "text": "Who captained Argentina to World Cup victory in 1986?",
+  "options": [
+   "Diego Maradona",
+   "Mario Kempes",
+   "Daniel Passarella",
+   "Jorge Valdano"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "World Cup",
+  "text": "Which Brazilian legend won the World Cup three times as a player?",
+  "options": [
+   "Pelé",
+   "Ronaldo",
+   "Garrincha",
+   "Romário"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "World Cup",
+  "text": "Which country did the veteran striker Roger Milla star for at the 1990 World Cup?",
+  "options": [
+   "Nigeria",
+   "Ivory Coast",
+   "Ghana",
+   "Cameroon"
+  ],
+  "correct": 3
+ },
+ {
+  "topic": "World Cup",
+  "text": "Which team did Argentina beat in the 2022 World Cup final?",
+  "options": [
+   "Netherlands",
+   "Morocco",
+   "France",
+   "Croatia"
+  ],
+  "correct": 2
+ },
+ {
+  "topic": "World Cup",
+  "text": "Which African team knocked Spain out of the 2022 World Cup?",
+  "options": [
+   "Cameroon",
+   "Morocco",
+   "Senegal",
+   "Tunisia"
+  ],
+  "correct": 1
+ },
+ {
+  "topic": "World Cup",
+  "text": "Which team won the 1994 World Cup, beating Italy on penalties?",
+  "options": [
+   "Argentina",
+   "Germany",
+   "Brazil",
+   "Sweden"
+  ],
+  "correct": 2
+ },
+ {
+  "topic": "World Cup",
+  "text": "Which country has hosted the World Cup in both 1970 and 1986?",
+  "options": [
+   "Mexico",
+   "Brazil",
+   "Spain",
+   "Argentina"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "World Cup",
+  "text": "Which Italian striker won the Golden Boot at the 1982 World Cup and helped Italy win?",
+  "options": [
+   "Paolo Rossi",
+   "Roberto Baggio",
+   "Alessandro Altobelli",
+   "Salvatore Schillaci"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "African football",
+  "text": "Which country won the Africa Cup of Nations in 2019?",
+  "options": [
+   "Algeria",
+   "Senegal",
+   "Egypt",
+   "Nigeria"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "African football",
+  "text": "Which country won the Africa Cup of Nations in 2021, played in early 2022?",
+  "options": [
+   "Cameroon",
+   "Senegal",
+   "Egypt",
+   "Burkina Faso"
+  ],
+  "correct": 1
+ },
+ {
+  "topic": "African football",
+  "text": "Which country won the Africa Cup of Nations in 2023, played in early 2024?",
+  "options": [
+   "DR Congo",
+   "Ivory Coast",
+   "Nigeria",
+   "South Africa"
+  ],
+  "correct": 1
+ },
+ {
+  "topic": "African football",
+  "text": "Which country won the Africa Cup of Nations in 2017?",
+  "options": [
+   "Ghana",
+   "Egypt",
+   "Burkina Faso",
+   "Cameroon"
+  ],
+  "correct": 3
+ },
+ {
+  "topic": "African football",
+  "text": "Which country won the Africa Cup of Nations in 2015?",
+  "options": [
+   "Mali",
+   "Ivory Coast",
+   "Ghana",
+   "Algeria"
+  ],
+  "correct": 1
+ },
+ {
+  "topic": "African football",
+  "text": "What is the nickname of the Nigerian national football team?",
+  "options": [
+   "Super Eagles",
+   "Black Stars",
+   "Pharaohs",
+   "Indomitable Lions"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "African football",
+  "text": "What is the nickname of the Ghanaian national football team?",
+  "options": [
+   "Black Stars",
+   "Super Eagles",
+   "Elephants",
+   "Lions of Teranga"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "African football",
+  "text": "What is the nickname of the Cameroonian national football team?",
+  "options": [
+   "Super Eagles",
+   "Indomitable Lions",
+   "Atlas Lions",
+   "Desert Foxes"
+  ],
+  "correct": 1
+ },
+ {
+  "topic": "African football",
+  "text": "What is the nickname of the Senegalese national football team?",
+  "options": [
+   "Lions of Teranga",
+   "Desert Foxes",
+   "Elephants",
+   "Pharaohs"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "African football",
+  "text": "What is the nickname of the Ivorian national football team?",
+  "options": [
+   "Atlas Lions",
+   "Eagles of Carthage",
+   "Black Stars",
+   "The Elephants"
+  ],
+  "correct": 3
+ },
+ {
+  "topic": "African football",
+  "text": "What is the nickname of the Egyptian national football team?",
+  "options": [
+   "Atlas Lions",
+   "Desert Foxes",
+   "The Pharaohs",
+   "Elephants"
+  ],
+  "correct": 2
+ },
+ {
+  "topic": "African football",
+  "text": "What is the nickname of the Moroccan national football team?",
+  "options": [
+   "Eagles of Carthage",
+   "Pharaohs",
+   "Atlas Lions",
+   "Lions of Teranga"
+  ],
+  "correct": 2
+ },
+ {
+  "topic": "African football",
+  "text": "What is the nickname of the Algerian national football team?",
+  "options": [
+   "Atlas Lions",
+   "Desert Foxes",
+   "Pharaohs",
+   "Eagles of Carthage"
+  ],
+  "correct": 1
+ },
+ {
+  "topic": "African football",
+  "text": "Which Nigerian striker won the CAF African Player of the Year award in 2023?",
+  "options": [
+   "Victor Osimhen",
+   "Wilfred Ndidi",
+   "Kelechi Iheanacho",
+   "Ademola Lookman"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "African football",
+  "text": "Which Nigerian winger won the CAF African Player of the Year award in 2024?",
+  "options": [
+   "Mohamed Salah",
+   "Ademola Lookman",
+   "Achraf Hakimi",
+   "Victor Osimhen"
+  ],
+  "correct": 1
+ },
+ {
+  "topic": "African football",
+  "text": "Which Egyptian forward became a Liverpool star after joining the club in 2017?",
+  "options": [
+   "Trezeguet",
+   "Mohamed Elneny",
+   "Ahmed Hegazi",
+   "Mohamed Salah"
+  ],
+  "correct": 3
+ },
+ {
+  "topic": "African football",
+  "text": "Which Senegalese forward starred for Liverpool and helped Senegal win the 2021 Africa Cup of Nations?",
+  "options": [
+   "Ismaïla Sarr",
+   "Idrissa Gueye",
+   "Kalidou Koulibaly",
+   "Sadio Mané"
+  ],
+  "correct": 3
+ },
+ {
+  "topic": "African football",
+  "text": "Who is the only African player to have won the Ballon d'Or?",
+  "options": [
+   "Abedi Pele",
+   "Didier Drogba",
+   "George Weah",
+   "Samuel Eto'o"
+  ],
+  "correct": 2
+ },
+ {
+  "topic": "African football",
+  "text": "Which country won the first Africa Cup of Nations in 1957?",
+  "options": [
+   "Sudan",
+   "Ethiopia",
+   "Egypt",
+   "Ghana"
+  ],
+  "correct": 2
+ },
+ {
+  "topic": "African football",
+  "text": "Which Ivorian striker is a Chelsea legend and Ivory Coast's talisman?",
+  "options": [
+   "Yaya Touré",
+   "Didier Drogba",
+   "Salomon Kalou",
+   "Gervinho"
+  ],
+  "correct": 1
+ },
+ {
+  "topic": "African football",
+  "text": "Which English club did Jay-Jay Okocha join from Paris Saint-Germain?",
+  "options": [
+   "Everton",
+   "Bolton Wanderers",
+   "Fulham",
+   "Arsenal"
+  ],
+  "correct": 1
+ },
+ {
+  "topic": "African football",
+  "text": "With which Dutch club did Nwankwo Kanu win the Champions League in 1995?",
+  "options": [
+   "AZ Alkmaar",
+   "PSV Eindhoven",
+   "Ajax",
+   "Feyenoord"
+  ],
+  "correct": 2
+ },
+ {
+  "topic": "African football",
+  "text": "Which Moroccan goalkeeper starred at the 2022 World Cup?",
+  "options": [
+   "Achraf Hakimi",
+   "Hakim Ziyech",
+   "Yassine Bounou",
+   "Munir Mohamedi"
+  ],
+  "correct": 2
+ },
+ {
+  "topic": "African football",
+  "text": "Which is the most successful club in the CAF Champions League?",
+  "options": [
+   "TP Mazembe",
+   "Al Ahly",
+   "Zamalek",
+   "Espérance de Tunis"
+  ],
+  "correct": 1
+ },
+ {
+  "topic": "African football",
+  "text": "Which Cameroonian forward won the Champions League with Barcelona and Inter Milan?",
+  "options": [
+   "Patrick Mboma",
+   "Samuel Eto'o",
+   "Vincent Aboubakar",
+   "Roger Milla"
+  ],
+  "correct": 1
+ },
+ {
+  "topic": "African football",
+  "text": "Which Ghanaian star played for Marseille and won the Champions League in 1993?",
+  "options": [
+   "Asamoah Gyan",
+   "Sulley Muntari",
+   "Michael Essien",
+   "Abedi Pele"
+  ],
+  "correct": 3
+ },
+ {
+  "topic": "Major leagues",
+  "text": "Which English club is nicknamed the Red Devils?",
+  "options": [
+   "Nottingham Forest",
+   "Arsenal",
+   "Liverpool",
+   "Manchester United"
+  ],
+  "correct": 3
+ },
+ {
+  "topic": "Major leagues",
+  "text": "Which Spanish club plays at the Santiago Bernabéu?",
+  "options": [
+   "Atlético Madrid",
+   "Barcelona",
+   "Sevilla",
+   "Real Madrid"
+  ],
+  "correct": 3
+ },
+ {
+  "topic": "Major leagues",
+  "text": "Which two Italian clubs share the San Siro stadium?",
+  "options": [
+   "AC Milan and Inter Milan",
+   "Juventus and Torino",
+   "Napoli and Fiorentina",
+   "Roma and Lazio"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "Major leagues",
+  "text": "Which German club plays at the Allianz Arena?",
+  "options": [
+   "RB Leipzig",
+   "Bayern Munich",
+   "Borussia Dortmund",
+   "Bayer Leverkusen"
+  ],
+  "correct": 1
+ },
+ {
+  "topic": "Major leagues",
+  "text": "Which Italian club is nicknamed the Old Lady?",
+  "options": [
+   "Inter Milan",
+   "Juventus",
+   "AS Roma",
+   "Lazio"
+  ],
+  "correct": 1
+ },
+ {
+  "topic": "Major leagues",
+  "text": "Which English club is nicknamed the Magpies?",
+  "options": [
+   "Sheffield United",
+   "Newcastle United",
+   "West Brom",
+   "Notts County"
+  ],
+  "correct": 1
+ },
+ {
+  "topic": "Major leagues",
+  "text": "Which English club is nicknamed the Citizens?",
+  "options": [
+   "Manchester City",
+   "Manchester United",
+   "Leicester City",
+   "Norwich City"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "Major leagues",
+  "text": "Which Spanish club is nicknamed Los Colchoneros?",
+  "options": [
+   "Valencia",
+   "Atlético Madrid",
+   "Real Betis",
+   "Sevilla"
+  ],
+  "correct": 1
+ },
+ {
+  "topic": "Major leagues",
+  "text": "What is the Real Madrid versus Barcelona match famously called?",
+  "options": [
+   "Old Firm",
+   "Derby della Madonnina",
+   "Der Klassiker",
+   "El Clásico"
+  ],
+  "correct": 3
+ },
+ {
+  "topic": "Major leagues",
+  "text": "What is the AC Milan versus Inter Milan match called?",
+  "options": [
+   "El Clásico",
+   "Der Klassiker",
+   "Derby d'Italia",
+   "Derby della Madonnina"
+  ],
+  "correct": 3
+ },
+ {
+  "topic": "Major leagues",
+  "text": "Which two German clubs contest Der Klassiker?",
+  "options": [
+   "Hamburg and Werder Bremen",
+   "Leipzig and Stuttgart",
+   "Schalke and Cologne",
+   "Bayern Munich and Borussia Dortmund"
+  ],
+  "correct": 3
+ },
+ {
+  "topic": "Major leagues",
+  "text": "Which Premier League club plays at the Tottenham Hotspur Stadium?",
+  "options": [
+   "Arsenal",
+   "Tottenham Hotspur",
+   "West Ham United",
+   "Chelsea"
+  ],
+  "correct": 1
+ },
+ {
+  "topic": "Major leagues",
+  "text": "Which French club, owned by Qatar Sports Investments, plays in Paris?",
+  "options": [
+   "Olympique de Marseille",
+   "Paris Saint-Germain",
+   "AS Monaco",
+   "Lyon"
+  ],
+  "correct": 1
+ },
+ {
+  "topic": "Major leagues",
+  "text": "Which Italian club plays at the Stadio Olimpico in Rome with another club?",
+  "options": [
+   "Inter and Roma",
+   "Roma and Lazio",
+   "Lazio and Juventus",
+   "Roma and Napoli"
+  ],
+  "correct": 1
+ },
+ {
+  "topic": "Major leagues",
+  "text": "Which Spanish club's youth academy is called La Masia?",
+  "options": [
+   "Athletic Bilbao",
+   "Valencia",
+   "Barcelona",
+   "Real Madrid"
+  ],
+  "correct": 2
+ },
+ {
+  "topic": "European competitions",
+  "text": "The Champions League anthem is based on a piece by which composer?",
+  "options": [
+   "George Frideric Handel",
+   "Beethoven",
+   "Mozart",
+   "Vivaldi"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "European competitions",
+  "text": "Which English club won the 2005 Champions League final after being 3-0 down at half-time?",
+  "options": [
+   "Manchester United",
+   "Chelsea",
+   "Liverpool",
+   "Arsenal"
+  ],
+  "correct": 2
+ },
+ {
+  "topic": "European competitions",
+  "text": "Which club beat Juventus in the 2015 Champions League final?",
+  "options": [
+   "Chelsea",
+   "Real Madrid",
+   "Barcelona",
+   "Bayern Munich"
+  ],
+  "correct": 2
+ },
+ {
+  "topic": "European competitions",
+  "text": "Which Italian club won a historic treble in 2010 under José Mourinho?",
+  "options": [
+   "Inter Milan",
+   "Juventus",
+   "Roma",
+   "AC Milan"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "European competitions",
+  "text": "Which English club won the Champions League for the first time in 2023?",
+  "options": [
+   "Manchester City",
+   "Arsenal",
+   "Chelsea",
+   "Tottenham Hotspur"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "European competitions",
+  "text": "Which Portuguese club did José Mourinho lead to Champions League glory in 2004?",
+  "options": [
+   "Sporting CP",
+   "Benfica",
+   "FC Porto",
+   "Braga"
+  ],
+  "correct": 2
+ },
+ {
+  "topic": "European competitions",
+  "text": "Which club won the Europa League in 2022, beating Rangers on penalties?",
+  "options": [
+   "RB Leipzig",
+   "Eintracht Frankfurt",
+   "West Ham United",
+   "Sevilla"
+  ],
+  "correct": 1
+ },
+ {
+  "topic": "European competitions",
+  "text": "Which was the first English club to win the European Cup, in 1968?",
+  "options": [
+   "Liverpool",
+   "Leeds United",
+   "Manchester United",
+   "Arsenal"
+  ],
+  "correct": 2
+ },
+ {
+  "topic": "European competitions",
+  "text": "Which Dutch club won three straight European Cups in the early 1970s?",
+  "options": [
+   "AZ Alkmaar",
+   "PSV Eindhoven",
+   "Ajax",
+   "Feyenoord"
+  ],
+  "correct": 2
+ },
+ {
+  "topic": "European competitions",
+  "text": "Which club did Zinedine Zidane score a famous volley for in the 2002 Champions League final?",
+  "options": [
+   "Real Madrid",
+   "Juventus",
+   "Bayer Leverkusen",
+   "Marseille"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "Players and records",
+  "text": "Which Portuguese club did Cristiano Ronaldo start his senior career with?",
+  "options": [
+   "Benfica",
+   "Sporting CP",
+   "Porto",
+   "Braga"
+  ],
+  "correct": 1
+ },
+ {
+  "topic": "Players and records",
+  "text": "Who won the 2022 Ballon d'Or?",
+  "options": [
+   "Robert Lewandowski",
+   "Kylian Mbappé",
+   "Lionel Messi",
+   "Karim Benzema"
+  ],
+  "correct": 3
+ },
+ {
+  "topic": "Players and records",
+  "text": "Which Norwegian striker joined Manchester City from Borussia Dortmund in 2022?",
+  "options": [
+   "Martin Ødegaard",
+   "Erling Haaland",
+   "Joshua King",
+   "Alexander Isak"
+  ],
+  "correct": 1
+ },
+ {
+  "topic": "Players and records",
+  "text": "Which Brazilian striker is nicknamed The Phenomenon?",
+  "options": [
+   "Adriano",
+   "Romário",
+   "Rivaldo",
+   "Ronaldo Nazário"
+  ],
+  "correct": 3
+ },
+ {
+  "topic": "Players and records",
+  "text": "Which Dutch legend gave his name to a famous turn?",
+  "options": [
+   "Johan Cruyff",
+   "Dennis Bergkamp",
+   "Ruud Gullit",
+   "Marco van Basten"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "Players and records",
+  "text": "Which Argentine superstar joined Inter Miami in 2023?",
+  "options": [
+   "Ángel Di María",
+   "Lionel Messi",
+   "Paulo Dybala",
+   "Sergio Agüero"
+  ],
+  "correct": 1
+ },
+ {
+  "topic": "Players and records",
+  "text": "Which Welsh winger joined Real Madrid from Tottenham in 2013?",
+  "options": [
+   "Ryan Giggs",
+   "Joe Allen",
+   "Aaron Ramsey",
+   "Gareth Bale"
+  ],
+  "correct": 3
+ },
+ {
+  "topic": "Players and records",
+  "text": "Who won the Ballon d'Or in 2018, ending the Messi and Ronaldo run?",
+  "options": [
+   "Kylian Mbappé",
+   "Antoine Griezmann",
+   "Luka Modrić",
+   "Mohamed Salah"
+  ],
+  "correct": 2
+ },
+ {
+  "topic": "Players and records",
+  "text": "Which Brazilian forward joined Paris Saint-Germain from Barcelona in 2017?",
+  "options": [
+   "Philippe Coutinho",
+   "Gabriel Jesus",
+   "Vinícius Júnior",
+   "Neymar"
+  ],
+  "correct": 3
+ },
+ {
+  "topic": "Players and records",
+  "text": "Which England captain left Tottenham for Bayern Munich in 2023?",
+  "options": [
+   "Marcus Rashford",
+   "Jordan Henderson",
+   "Raheem Sterling",
+   "Harry Kane"
+  ],
+  "correct": 3
+ },
+ {
+  "topic": "Players and records",
+  "text": "Which Spanish midfielder scored the winner in the 2010 World Cup final?",
+  "options": [
+   "Xavi",
+   "Andrés Iniesta",
+   "Sergio Ramos",
+   "David Villa"
+  ],
+  "correct": 1
+ },
+ {
+  "topic": "Managers and stadiums",
+  "text": "Which manager led Manchester United to the 1999 treble?",
+  "options": [
+   "Louis van Gaal",
+   "Alex Ferguson",
+   "Arsène Wenger",
+   "José Mourinho"
+  ],
+  "correct": 1
+ },
+ {
+  "topic": "Managers and stadiums",
+  "text": "Which Spanish manager won the treble with Manchester City in 2023?",
+  "options": [
+   "Luis Enrique",
+   "Pep Guardiola",
+   "Mikel Arteta",
+   "Xavi"
+  ],
+  "correct": 1
+ },
+ {
+  "topic": "Managers and stadiums",
+  "text": "Which German manager led Liverpool to the Premier League title in 2020?",
+  "options": [
+   "Hansi Flick",
+   "Julian Nagelsmann",
+   "Thomas Tuchel",
+   "Jürgen Klopp"
+  ],
+  "correct": 3
+ },
+ {
+  "topic": "Managers and stadiums",
+  "text": "Which manager is known as The Special One?",
+  "options": [
+   "Carlo Ancelotti",
+   "Antonio Conte",
+   "José Mourinho",
+   "Rafa Benítez"
+  ],
+  "correct": 2
+ },
+ {
+  "topic": "Managers and stadiums",
+  "text": "Which Italian manager has won the Champions League with Real Madrid and AC Milan?",
+  "options": [
+   "Antonio Conte",
+   "Fabio Capello",
+   "Marcello Lippi",
+   "Carlo Ancelotti"
+  ],
+  "correct": 3
+ },
+ {
+  "topic": "Managers and stadiums",
+  "text": "In which city is Wembley Stadium?",
+  "options": [
+   "Manchester",
+   "Cardiff",
+   "London",
+   "Birmingham"
+  ],
+  "correct": 2
+ },
+ {
+  "topic": "Managers and stadiums",
+  "text": "In which country is the Maracanã stadium?",
+  "options": [
+   "Brazil",
+   "Portugal",
+   "Argentina",
+   "Uruguay"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "Managers and stadiums",
+  "text": "Which stadium is nicknamed the Theatre of Dreams?",
+  "options": [
+   "Stamford Bridge",
+   "Emirates Stadium",
+   "Anfield",
+   "Old Trafford"
+  ],
+  "correct": 3
+ },
+ {
+  "topic": "Managers and stadiums",
+  "text": "In which city is La Bombonera, home of Boca Juniors?",
+  "options": [
+   "Buenos Aires",
+   "Lima",
+   "Santiago",
+   "Montevideo"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "Managers and stadiums",
+  "text": "Which Dutch coach is associated with Total Football?",
+  "options": [
+   "Louis van Gaal",
+   "Rinus Michels",
+   "Guus Hiddink",
+   "Dick Advocaat"
+  ],
+  "correct": 1
+ },
+ {
+  "topic": "Managers and stadiums",
+  "text": "Which former player managed Real Madrid to consecutive Champions League wins from 2016?",
+  "options": [
+   "Zinedine Zidane",
+   "Rafa Benítez",
+   "Santiago Solari",
+   "Carlo Ancelotti"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "Managers and stadiums",
+  "text": "Which stadium hosted the 2022 World Cup final?",
+  "options": [
+   "Lusail Stadium",
+   "Khalifa International Stadium",
+   "Al Bayt Stadium",
+   "Education City Stadium"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "Rules and general",
+  "text": "What does VAR stand for in football?",
+  "options": [
+   "Visual Aid Replay",
+   "Video Action Review",
+   "Virtual Assistant Referee",
+   "Video Assistant Referee"
+  ],
+  "correct": 3
+ },
+ {
+  "topic": "Players and records",
+  "text": "Which Italian goalkeeper starred in Italy's 2006 World Cup win?",
+  "options": [
+   "Dino Zoff",
+   "Walter Zenga",
+   "Gianluca Pagliuca",
+   "Gianluigi Buffon"
+  ],
+  "correct": 3
+ },
+ {
+  "topic": "Players and records",
+  "text": "Which French striker, nicknamed Titi, is an Arsenal all-time great?",
+  "options": [
+   "Nicolas Anelka",
+   "Thierry Henry",
+   "Olivier Giroud",
+   "David Trezeguet"
+  ],
+  "correct": 1
+ }
+]
